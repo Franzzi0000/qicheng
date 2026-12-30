@@ -1,0 +1,1 @@
+ALTER TABLE works ADD COLUMN cover_image TEXT NOT NULL DEFAULT '';

@@ -1,0 +1,28 @@
+// Route Gradle dependency resolution through CN mirrors (Tencent primary, Aliyun fallback).
+def mirrorUrls = [
+    'https://mirrors.cloud.tencent.com/nexus/repository/maven-public/',
+    'https://maven.aliyun.com/repository/public/',
+    'https://maven.aliyun.com/repository/google/',
+]
+def pluginMirrorUrls = [
+    'https://maven.aliyun.com/repository/gradle-plugin/',
+] + mirrorUrls
+
+settingsEvaluated { settings ->
+    settings.pluginManagement.repositories {
+        clear()
+        pluginMirrorUrls.each { u -> maven { url u } }
+    }
+}
+allprojects {
+    buildscript {
+        repositories {
+            clear()
+            mirrorUrls.each { u -> maven { url u } }
+        }
+    }
+    repositories {
+        clear()
+        mirrorUrls.each { u -> maven { url u } }
+    }
+}
